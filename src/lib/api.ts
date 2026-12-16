@@ -3,10 +3,14 @@ import { categories as staticCategories } from "@/data/categories";
 import { coupons as staticCoupons } from "@/data/offers";
 import { buildMenu, restaurantById as staticRestaurantById, restaurants as staticRestaurants } from "@/data/restaurants";
 
-const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
+const env = (import.meta as unknown as { env?: Record<string, unknown> }).env ?? {};
+const strEnv = (key: string) => (typeof env[key] === "string" ? String(env[key]).trim() : "");
 
-export const CRAVEIT_BRAND_SLUG = (env.VITE_BRAND_SLUG || "crave-it").trim();
-export const BACKEND_URL = (env.VITE_BACKEND_URL || "http://localhost:5001").replace(/\/+$/, "");
+export const CRAVEIT_BRAND_SLUG = strEnv("VITE_BRAND_SLUG") || "crave-it";
+const CENTRAL_PROD_BACKEND_URL = "https://biryani-heritage-takeaway-website.onrender.com";
+export const BACKEND_URL =
+  strEnv("VITE_BACKEND_URL").replace(/\/+$/, "") ||
+  (env.PROD ? CENTRAL_PROD_BACKEND_URL : "http://localhost:5001");
 
 export type SortKey = "relevance" | "rating" | "time" | "cost";
 export type PriceBand = "low" | "mid" | "high" | null;
