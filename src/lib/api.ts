@@ -601,6 +601,45 @@ export async function verifyOtp(phone: string, token: string) {
   });
 }
 
+export async function registerWithEmail(payload: {
+  fullName: string;
+  email: string;
+  phone: string;
+  password: string;
+}) {
+  return apiFetch<{
+    accessToken: string;
+    expiresIn?: number;
+    user: { id: string; email?: string; phone?: string };
+    customer?: { id: string; full_name?: string; email?: string; phone?: string } | null;
+    loyalty?: { completedInCycle?: number; isNinthOrderFree?: boolean } | null;
+  }>(`/api/v1/auth/customer/register`, {
+    method: "POST",
+    body: JSON.stringify({
+      fullName: payload.fullName.trim(),
+      email: payload.email.trim(),
+      phone: normalizeIndianPhone(payload.phone),
+      password: payload.password,
+    }),
+  });
+}
+
+export async function loginWithEmail(payload: { email: string; password: string }) {
+  return apiFetch<{
+    accessToken: string;
+    expiresIn?: number;
+    user: { id: string; email?: string; phone?: string };
+    customer?: { id: string; full_name?: string; email?: string; phone?: string } | null;
+    loyalty?: { completedInCycle?: number; isNinthOrderFree?: boolean } | null;
+  }>(`/api/v1/auth/customer/login`, {
+    method: "POST",
+    body: JSON.stringify({
+      email: payload.email.trim(),
+      password: payload.password,
+    }),
+  });
+}
+
 export async function fetchCustomerMe(token: string) {
   return apiFetch<{
     customer: { id: string; full_name?: string; email?: string; phone?: string } | null;

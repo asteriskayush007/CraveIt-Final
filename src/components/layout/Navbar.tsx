@@ -81,7 +81,7 @@ export function Navbar() {
 
         <div className="ml-auto flex items-center gap-2 md:ml-0">
           {!loggedIn && (
-            <Button variant="dark" onClick={() => setAuthOpen(true)} className="hidden min-[380px]:inline-flex md:hidden">
+            <Button variant="dark" onClick={() => navigate("/login")} className="hidden min-[380px]:inline-flex md:hidden">
               Login
             </Button>
           )}
@@ -122,7 +122,7 @@ export function Navbar() {
               {name.charAt(0) || "B"}
             </Link>
           ) : (
-            <Button variant="dark" onClick={() => setAuthOpen(true)}>
+            <Button variant="dark" onClick={() => navigate("/login")}>
               Login
             </Button>
           )}

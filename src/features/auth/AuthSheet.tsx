@@ -120,6 +120,16 @@ export function AuthSheet() {
           <Button type="submit" size="lg" className="w-full" loading={busy} disabled={phone.length !== 10}>
             OTP bhejo
           </Button>
+          <p className="text-center text-small text-ink-soft">
+            Ya{" "}
+            <a
+              href="#/login"
+              onClick={() => setOpen(false)}
+              className="font-bold text-ink underline"
+            >
+              Email & Password se Sign In / Register karo
+            </a>
+          </p>
         </form>
       ) : (
         <form onSubmit={confirm} className="space-y-5">

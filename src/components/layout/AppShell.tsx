@@ -33,6 +33,8 @@ const PAGE_TITLES: Record<string, string> = {
   "/favorites": "Favourites | Bawaal Foods",
   "/profile": "Profile | Bawaal Foods",
   "/checkout": "Checkout | Bawaal Foods",
+  "/login": "Sign In | Bawaal Foods",
+  "/register": "Create Account | Bawaal Foods",
 };
 
 export function AppShell() {

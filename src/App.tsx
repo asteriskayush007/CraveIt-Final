@@ -2,6 +2,7 @@ import { lazy } from "react";
 import { HashRouter, Route, Routes } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { AppShell } from "@/components/layout/AppShell";
+import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 
 const Home = lazy(() => import("@/pages/Home"));
 const RestaurantPage = lazy(() => import("@/pages/RestaurantPage"));
@@ -15,6 +16,8 @@ const TrackingPage = lazy(() => import("@/pages/TrackingPage"));
 const OrdersPage = lazy(() => import("@/pages/OrdersPage"));
 const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
 const FavoritesPage = lazy(() => import("@/pages/FavoritesPage"));
+const LoginPage = lazy(() => import("@/pages/LoginPage"));
+const RegisterPage = lazy(() => import("@/pages/RegisterPage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
 
 export default function App() {
@@ -30,11 +33,48 @@ export default function App() {
             <Route path="about" element={<AboutPage />} />
             <Route path="help" element={<HelpPage />} />
             <Route path="contact" element={<ContactPage />} />
-            <Route path="checkout" element={<CheckoutPage />} />
-            <Route path="order/:id" element={<TrackingPage />} />
-            <Route path="orders" element={<OrdersPage />} />
-            <Route path="profile" element={<ProfilePage />} />
-            <Route path="favorites" element={<FavoritesPage />} />
+            <Route path="login" element={<LoginPage />} />
+            <Route path="register" element={<RegisterPage />} />
+            <Route
+              path="checkout"
+              element={
+                <ProtectedRoute>
+                  <CheckoutPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="order/:id"
+              element={
+                <ProtectedRoute>
+                  <TrackingPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="orders"
+              element={
+                <ProtectedRoute>
+                  <OrdersPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="profile"
+              element={
+                <ProtectedRoute>
+                  <ProfilePage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="favorites"
+              element={
+                <ProtectedRoute>
+                  <FavoritesPage />
+                </ProtectedRoute>
+              }
+            />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
